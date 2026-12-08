@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NOIR Fine Dining — An unforgettable dining experience.">
+<title>NOIR | Fine Dining</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0b09;
+  --panel: #141411;
+  --gold: #c9a96e;
+  --white: #f5f1e8;
+  --muted: #aaa69d;
+  --line: rgba(201,169,110,.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+.gold { color: var(--gold); }
+
+nav {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 10;
+  background: var(--bg);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-btn, .gold-btn {
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #15120d;
+  padding: 14px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.nav-btn:hover, .gold-btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--gold);
+  background: none;
+  border: none;
+  font-size: 28px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 670px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg, rgba(8,8,7,.96), rgba(8,8,7,.72) 50%, rgba(8,8,7,.1)),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 650px;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  color: #c0bcb3;
+  max-width: 440px;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.outline-btn {
+  border: 1px solid rgba(255,255,255,.45);
+  padding: 14px 24px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.outline-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* SECTIONS */
+
+section { padding: 105px 0; }
+
+.section-head {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 52px);
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.about-image {
+  height: 480px;
+  background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85') center/cover;
+  border: 1px solid var(--line);
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 49px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+/* MENU */
+
+.menu-section { background: #10100d; }
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gold);
+  color: #15120d;
+  border-color: var(--gold);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.food-card {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.06);
+  overflow: hidden;
+  transition: .35s;
+}
+
+.food-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--line);
+}
+
+.food-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.food-info { padding: 23px; }
+
+.food-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 9px;
+}
+
+.food-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 42px;
+}
+
+.food-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.price {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.food-tag {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+/* RESERVATION */
+
+.reservation {
+  background:
+    linear-gradient(rgba(8,8,7,.88), rgba(8,8,7,.92)),
+    url('https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+
+.reservation-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 45px;
+  background: rgba(20,20,17,.93);
+  border: 1px solid var(--line);
+}
+
+.reservation-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 14px;
+  background: #0c0c0a;
+  color: white;
+  border: 1px solid var(--line);
+  outline: none;
+  border-radius: 0;
+}
+
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--gold);
+}
+
+.form-group select option { background: #141411; }
+
+.full { grid-column: 1 / -1; }
+
+.form-message {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gold);
+  margin-top: 16px;
+  display: none;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 55px 0 25px;
+  background: #080807;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.footer-bottom {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #777;
+  font-size: 10px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .about-grid { gap: 35px; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+  nav { height: 75px; }
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: #10100d;
+    flex-direction: column;
+    padding: 25px;
+    border-bottom: 1px solid var(--line);
+    gap: 25px;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-btn { width: 100%; text-align: center; }
+
+  .hero { min-height: 600px; }
+  .hero-content { padding: 80px 0; }
+
+  section { padding: 75px 0; }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-image { height: 320px; }
+  .about-text h2 { font-size: 39px; }
+
+  .menu-grid { grid-template-columns: 1fr; }
+  .food-card img { height: 240px; }
+
+  .reservation-box { padding: 25px 18px; }
+  .reservation-form { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="container">
+  <a href="#home" class="logo">NO<span>I</span>R.</a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#menu">MENU</a>
+    <a href="#reservation">RESERVATION</a>
+    <a href="#reservation" class="nav-btn">BOOK A TABLE</a>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="container">
+    <div class="hero-content reveal">
+      <div class="eyebrow">WELCOME TO NOIR FINE DINING</div>
+
+      <h1>Where Taste<br>Meets <span>Elegance.</span></h1>
+
+      <p>
+        Experience extraordinary flavors, exceptional service
+        and unforgettable moments in an atmosphere of timeless luxury.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#menu" class="gold-btn">EXPLORE MENU</a>
+        <a href="#reservation" class="outline-btn">RESERVE A TABLE</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-image reveal"></div>
+
+    <div class="about-text reveal">
+      <div class="eyebrow">OUR STORY</div>
+      <h2>A Place For<br><span class="gold">Exceptional</span> Moments.</h2>
+
+      <p>
+        At NOIR, we believe that dining is more than just food.
+        It is an experience built around passion, creativity and
+        the finest ingredients.
+      </p>
+
+      <p>
+        Our chefs combine timeless culinary traditions with
+        modern techniques to create something truly special.
+      </p>
+
+      <a href="#reservation" class="gold-btn">DISCOVER NOIR</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">OUR SPECIALTIES</div>
+      <h2>Discover Our <span class="gold">Menu</span></h2>
+      <p>Carefully crafted dishes. Unforgettable flavors.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="main">MAIN COURSE</button>
+      <button class="filter-btn" data-filter="starter">STARTERS</button>
+      <button class="filter-btn" data-filter="dessert">DESSERTS</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <article class="food-card reveal" data-category="main">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80" alt="Grilled steak">
+        <div class="food-info">
+          <h3>Signature Steak</h3>
+          <p>Premium grilled beef with herbs and our special sauce.</p>
+          <div class="food-bottom">
+            <span class="price">$28</span>
+            <span class="food-tag">CHEF'S CHOICE</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="food-card reveal" data-category="main">
+        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80" alt="Italian pasta">
+        <div class="food-info">
+          <h3>Truffle Pasta</h3>
+          <p>Fresh pasta, creamy sauce and aromatic black truffle.</p>
+          <div class="food-bottom">
+            <span class="price">$19</span>
+            <span class="food-tag">POPULAR</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="food-card reveal" data-category="starter">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Fresh salad">
+        <div class="food-info">
+          <h3>Garden Salad</h3>
+          <p>Fresh seasonal greens with a delicate house dressing.</p>
+          <div class="food-bottom">
+            <span class="price">$12</span>
+            <span class="food-tag">FRESH</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="food-card reveal" data-category="main">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="Grilled salmon">
+        <div class="food-info">
+          <h3>Royal Salmon</h3>
+          <p>Pan-seared salmon served with seasonal vegetables.</p>
+          <div class="food-bottom">
+            <span class="price">$25</span>
+            <span class="food-tag">SIGNATURE</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="food-card reveal" data-category="starter">
+        <img src="https://images.unsplash.com/photo-1547592180-87b7f5e2f1a5?auto=format&fit=crop&w=800&q=80" alt="Bruschetta">
+        <div class="food-info">
+          <h3>Classic Bruschetta</h3>
+          <p>Toasted bread, ripe tomatoes and fresh basil.</p>
+          <div class="food-bottom">
+            <span class="price">$10</span>
+            <span class="food-tag">STARTER</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="food-card reveal" data-category="dessert">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Chocolate cake">
+        <div class="food-info">
+          <h3>Chocolate Delight</h3>
+          <p>Rich chocolate cake with a smooth cream filling.</p>
+          <div class="food-bottom">
+            <span class="price">$11</span>
+            <span class="food-tag">DESSERT</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation" id="reservation">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">YOUR TABLE AWAITS</div>
+      <h2>Make A <span class="gold">Reservation</span></h2>
+      <p>Join us for an unforgettable dining experience.</p>
+    </div>
+
+    <div class="reservation-box reveal">
+      <form class="reservation-form" id="bookingForm">
+
+        <div class="form-group">
+          <label for="name">YOUR NAME</label>
+          <input id="name" type="text" placeholder="Full name" required maxlength="70">
+        </div>
+
+        <div class="form-group">
+          <label for="email">EMAIL ADDRESS</label>
+          <input id="email" type="email" placeholder="your@email.com" required maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label for="date">DATE</label>
+          <input id="date" type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="guests">GUESTS</label>
+          <select id="guests" required>
+            <option value="2">2 Guests</option>
+            <option value="1">1 Guest</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+            <option value="6">6 Guests</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label for="time">PREFERRED TIME</label>
+          <select id="time" required>
+            <option value="18:00">06:00 PM</option>
+            <option value="19:00">07:00 PM</option>
+            <option value="20:00">08:00 PM</option>
+            <option value="21:00">09:00 PM</option>
+          </select>
+        </div>
+
+        <button class="gold-btn full" type="submit">
+          REQUEST RESERVATION
+        </button>
+
+      </form>
+
+      <div class="form-message" id="formMessage" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">NO<span class="gold">I</span>R.</div>
+  <p>Fine Dining · Exceptional Experiences</p>
+  <p>123 Luxury Avenue · Your City</p>
+
+  <div class="footer-bottom">
+    © <span id="year"></span> NOIR Fine Dining. Demo website.
+  </div>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  const opened = navLinks.classList.toggle('open');
+  menuToggle.textContent = opened ? '✕' : '☰';
+  menuToggle.setAttribute('aria-expanded', String(opened));
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// MENU FILTERS
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+const foodCards = document.querySelectorAll('.food-card');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+
+    const filter = button.dataset.filter;
+
+    foodCards.forEach(card => {
+      const matches = filter === 'all' ||
+                      card.dataset.category === filter;
+
+      card.style.display = matches ? 'block' : 'none';
+    });
+  });
+});
+
+// RESERVATION FORM DEMO
+
+const dateInput = document.getElementById('date');
+const bookingForm = document.getElementById('bookingForm');
+const formMessage = document.getElementById('formMessage');
+
+// Disable past dates
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split('T')[0];
+
+dateInput.min = localToday;
+
+bookingForm.addEventListener('submit', event => {
+  event.preventDefault();
+
+  if (!bookingForm.reportValidity()) return;
+
+  const name = document.getElementById('name').value.trim();
+  const date = dateInput.value;
+  const guests = document.getElementById('guests').value;
+  const time = document.getElementById('time').value;
+
+  if (!name || !date || date < localToday) {
+    formMessage.textContent = 'Please enter valid reservation details.';
+    formMessage.style.display = 'block';
+    return;
+  }
+
+  formMessage.textContent =
+    `Thank you, ${name}! Your demo reservation request for ${guests} guest(s) on ${date} at ${time} has been recorded in this demo. No real booking was sent.`;
+
+  formMessage.style.display = 'block';
+  bookingForm.reset();
+  dateInput.min = localToday;
+});
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+// CURRENT YEAR
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
